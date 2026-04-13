@@ -1,0 +1,81 @@
+name: Build CNC App
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Install deps
+        run: npm install
+
+      - name: Build app
+        run: npm run build
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: cnc-quote-build
+          path: dist
+🟢 Scroll down → click:
+
+👉 Commit changes
+
+🚀 STEP 7 — Build starts automatically
+
+Now:
+
+Click the Actions tab at the top
+You’ll see:
+Build CNC App
+Click it
+⏳ Wait 2–5 minutes
+🟡 Yellow = building
+✅ Green = done
+📦 STEP 8 — DOWNLOAD YOUR APP
+
+When it turns green:
+
+Scroll down
+Find:
+Artifacts
+Click:
+cnc-quote-build
+Inside the download:
+CNC Quote System.exe
+
+👉 THAT is your working desktop app
+
+⚠️ IF IT FAILS AGAIN
+
+Just copy the red error and paste it here
+👉 I’ll fix it instantly
+
+👍 You’re VERY close
+
+After this works, I can also:
+
+👉 
+turn it into a permanent download link
+👉 
+add updates automatically
+👉 
+polish the UI
+
+When build finishes, tell me:
+
+👉 “got the exe”
+or
+👉 paste error
+
+and I’ll take you to the final step 👍
